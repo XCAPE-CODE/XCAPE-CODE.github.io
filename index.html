@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XCAPE – X-ray Colliding-wind Absorbed-Plasma Emission</title>
+<meta name="description" content="XCAPE synthesizes the thermal X-ray emission of colliding-wind binaries from 3D PLUTO simulations, with a sub-grid model of unresolved radiative shocks.">
+<link rel="icon" href="assets/favicon.png">
+<style>
+:root{--navy:#0b1020;--ink:#1b2235;--grey:#5a6478;--line:#e3e7ef;--blue:#2a78d6;--soft:#f4f7fc;--amber:#eb6834}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.6;font-size:17px;background:#fff}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.96);backdrop-filter:blur(6px)}
+nav .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:10px 24px;flex-wrap:wrap}
+nav img{height:26px;display:block}
+nav a{color:#c9d3e6;font-size:14px;letter-spacing:.02em}
+nav a:hover{color:#fff;text-decoration:none}
+nav .sp{flex:1}
+nav .btn{background:var(--blue);color:#fff;padding:6px 14px;border-radius:6px}
+header{background:var(--navy);color:#e8edf6;text-align:center;padding:56px 24px 64px}
+header img{width:min(640px,92%);height:auto}
+header p.lead{max-width:760px;margin:26px auto 30px;font-size:19px;color:#c9d3e6}
+.cta{display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.cta a{padding:11px 22px;border-radius:8px;font-weight:600;font-size:15px}
+.cta .p{background:var(--blue);color:#fff}.cta .s{border:1px solid #4a5a78;color:#e8edf6}
+.cta a:hover{text-decoration:none;filter:brightness(1.1)}
+section{padding:64px 24px;border-bottom:1px solid var(--line)}
+section.alt{background:var(--soft)}
+.w{max-width:1080px;margin:0 auto}
+h2{font-size:28px;margin:0 0 8px;color:var(--navy)}
+h2+p.sub{margin-top:0;color:var(--grey)}
+h3{font-size:19px;margin:0 0 6px;color:var(--navy)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;align-items:start}
+.grid2>*,.grid3>*{min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.card p{margin:6px 0 0;color:var(--grey);font-size:15.5px}
+figure{margin:0}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:14px;color:var(--grey);margin-top:8px}
+.wide{margin-top:28px}
+pre{background:var(--navy);color:#dfe6f3;padding:16px 18px;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.5}
+code{font-family:SFMono-Regular,Menlo,Consolas,monospace}
+p code,li code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:.92em}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 0}
+.steps li{counter-increment:s;position:relative;padding-left:44px;margin:0 0 14px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.pub{margin:0;padding:0;list-style:none}
+.pub li{padding:12px 0;border-bottom:1px solid var(--line)}
+.pub li:last-child{border-bottom:0}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:#e6eefb;color:var(--blue);margin-left:6px;vertical-align:1px}
+.news dt{font-weight:700;color:var(--navy)}.news dd{margin:0 0 12px;color:var(--grey)}
+blockquote{margin:16px 0;padding:14px 18px;border-left:4px solid var(--blue);background:#fff;border-radius:0 8px 8px 0;font-size:15.5px}
+footer{background:var(--navy);color:#9aa6bd;font-size:14px;padding:30px 24px;text-align:center}
+footer a{color:#c9d3e6}
+@media(max-width:860px){.grid3,.grid2{grid-template-columns:1fr}nav .opt{display:none}header{padding:40px 18px 48px}}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a href="#top"><img src="assets/xcape_logo.png" alt="XCAPE"></a>
+  <span class="sp"></span>
+  <a class="opt" href="#method">Method</a>
+  <a class="opt" href="#results">Results</a>
+  <a class="opt" href="#console">Console</a>
+  <a class="opt" href="#docs">Documentation</a>
+  <a class="opt" href="#publications">Publications</a>
+  <a class="btn" href="#access">Get XCAPE</a>
+</div></nav>
+
+<header id="top">
+  <img src="assets/xcape_logo.png" alt="XCAPE – X-ray Colliding-wind Absorbed-Plasma Emission">
+  <p class="lead">Synthetic X-ray spectra, images, emission-measure maps and lightcurves of colliding-wind
+  binaries from 3D PLUTO (magneto)hydrodynamic simulations, including the emission of radiative shocks that the
+  grid does not resolve.</p>
+  <div class="cta">
+    <a class="p" href="#access">Request access</a>
+    <a class="s" href="assets/XCAPE_manual.pdf">User's guide (PDF)</a>
+  </div>
+</header>
+
+<section id="about"><div class="w">
+  <h2>What XCAPE does</h2>
+  <p class="sub">In close massive binaries the shocked gas of the wind-collision region cools over lengths
+  comparable to, or smaller than, the cell size of any affordable 3D grid. A synthesis based on the grid alone then
+  misses or misrepresents the hot, rapidly cooling plasma that produces most of the X-rays.</p>
+  <div class="grid3">
+    <div class="card"><h3>Grid + sub-grid emission</h3>
+      <p>The plasma resolved by the grid emits out of ionization and electron–ion equilibrium. Shocks whose cooling
+      layers are unresolved are found along rays cast from the stars, and their emission is computed with a resolved
+      1D model of the cooling layer.</p></div>
+    <div class="card"><h3>Exact absorption</h3>
+      <p>Each emitting cell and shock element is absorbed by its own column, integrated exactly through the grid
+      toward the observer, with a local absorber ionized in collisional equilibrium and stellar occultation. The
+      absorption is applied in photon space, before folding through the instrument response.</p></div>
+    <div class="card"><h3>Observables</h3>
+      <p>Folded spectra (any response), images, EM(τ, kT<sub>e</sub>) maps weighted by emission measure or by counts,
+      Doppler-shifted line profiles, and orbital lightcurves of corotating runs from ensembles of snapshots.</p></div>
+  </div>
+</div></section>
+
+<section id="method" class="alt"><div class="w">
+  <h2>Method</h2>
+  <p class="sub">The synthesis of one snapshot. Upper branch: plasma resolved by the grid; lower branch: sub-grid
+  model of the unresolved radiative shocks.</p>
+  <figure class="wide"><img src="assets/fig_pipeline.png" alt="XCAPE flowchart"></figure>
+  <div class="grid2">
+    <div>
+      <h3>Validated components</h3>
+      <p>The layer model reproduces time-dependent 1D calculations within 1%; the ray elements recover the kinetic
+      power entering unresolved shocks within ≈2%; the exact columns agree with brute-force ray marching within
+      10<sup>−3</sup>; the spectral-table lookup is accurate to &lt;0.4% for broad emission-measure distributions.
+      All tests are distributed with the code.</p>
+    </div>
+    <div>
+      <h3>What to keep in mind</h3>
+      <p>The phases of lightcurve features and the emitting and absorbing structures are robust. Absolute luminosities
+      of partially radiative systems depend on the shock-velocity estimate and on the escape time of the shocked
+      gas, and are uncertain by about a factor of two. The user's guide explains how to estimate these systematics.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="results"><div class="w">
+  <h2>Test models</h2>
+  <p class="sub">Two O6V+O6V binaries modeled on cwb1 and cwb2 of Pittard (2009) and Pittard &amp; Parkin (2010):
+  a partially radiative system (CWB1, P = 3 d) and an adiabatic one (CWB2, P = 10 d), simulated in 3D in the
+  corotating frame.</p>
+  <div class="grid2">
+    <figure><img src="assets/fig_models.png" alt="Density and temperature of CWB1 and CWB2">
+      <figcaption>Density and temperature in the orbital plane of CWB1 (top) and CWB2 (bottom).</figcaption></figure>
+    <figure><img src="assets/fig_map_cwb1.png" alt="X-ray map of CWB1">
+      <figcaption>Absorbed [0.5, 8] keV count-rate map of CWB1 (<i>Chandra</i>/ACIS), viewed in the orbital plane.
+      The sub-grid model provides 98% of the emission.</figcaption></figure>
+    <figure><img src="assets/fig_spec_cwb1.png" alt="Spectrum of CWB1">
+      <figcaption>Absorbed spectrum of the same view: total, grid and sub-grid parts, and the two winds.</figcaption></figure>
+    <figure><img src="assets/fig_lc_tests.png" alt="Lightcurves of CWB1 and CWB2">
+      <figcaption>ISM-corrected [0.5, 10] keV luminosity versus orbital phase for CWB1 at three resolutions
+      (a) and CWB2 (b), compared with Pittard &amp; Parkin (2010).</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="console" class="alt"><div class="w">
+  <h2>Browser console</h2>
+  <p class="sub">XCAPE runs from the command line with a plain-text option file, or through a local browser console
+  that sets the options, runs the synthesis and displays the results: spectrum and fluxes, count-weighted
+  emission-measure map in the (τ, kT<sub>e</sub>) plane, image, and a 3D view of the snapshot with the direction
+  of the observer.</p>
+  <figure class="wide"><img src="assets/console.jpg" alt="XCAPE browser console">
+    <figcaption>The console with the CWB1 test model (snapshot 60, phase 0, inclination 90°).</figcaption></figure>
+</div></section>
+
+<section id="access"><div class="w">
+  <h2>Get XCAPE</h2>
+  <p class="sub">XCAPE is free software, distributed under the GNU General Public License v3 to registered users.</p>
+  <ol class="steps">
+    <li>Sign in to GitHub (a free account is enough).</li>
+    <li>Fill in the <a href="https://github.com/XCAPE-CODE/access/issues/new/choose">access request form</a>:
+      name, affiliation and intended use.</li>
+    <li>You will receive a GitHub invitation (read access) to the repository <code>XCAPE-CODE/XCAPE</code>.</li>
+  </ol>
+  <p>Requirements: Python ≥ 3.9 with numpy and scipy; no compilation. Optional: astropy (other instrument
+  responses, new tables), matplotlib.</p>
+</div></section>
+
+<section id="docs" class="alt"><div class="w">
+  <h2>Documentation and quick start</h2>
+  <div class="grid2">
+    <div>
+<pre><code>git clone https://github.com/XCAPE-CODE/XCAPE.git
+cd XCAPE
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+python -m pip install -r requirements.txt
+python test_problems/install/test_install.py --all   # PASS
+
+bin/xcape -h                       # all options
+bin/xcape my.opt                   # one snapshot
+bin/xcape-phases my.opt nphase=12  # orbital lightcurve
+bin/xcape-gui                      # browser console</code></pre>
+    </div>
+    <div>
+      <p>The <a href="assets/XCAPE_manual.pdf"><b>User's guide</b></a> (PDF) describes how to prepare a PLUTO
+      simulation, the complete list of options, the output, the physics and numerics, the test problems with
+      their expected results, the recommended practice, and the tools to build new spectral, absorption and
+      cooling tables.</p>
+      <p>The installation test needs no simulation data. The distribution includes photon tables and an example
+      <i>Chandra</i>/ACIS-I response, the validation tests of the method paper, and the option files of the two 3D
+      test models.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="publications"><div class="w">
+  <h2>Publications</h2>
+  <ul class="pub">
+    <li><b>Orlando, S., Anastasopoulou, K., Pillitteri, I., et al.</b> 2026, A&amp;A, submitted<span class="tag">method</span><br>
+      XCAPE: A code for synthesizing thermal X-ray emission from unresolved radiative shocks in colliding-wind binaries</li>
+    <li><b>Orlando, S., et al.</b> 2026, in preparation<span class="tag">application</span><br>
+      EWOCS XV – 3D HD modeling of the Coriolis-deflected cold shell in WR&nbsp;20a: On the origin of the
+      phase-shifted X-ray modulation</li>
+  </ul>
+  <h3 style="margin-top:28px">How to cite</h3>
+  <blockquote>If you use XCAPE in a publication, please cite Orlando et al. (2026, A&amp;A, submitted) and give the
+  version of XCAPE used. Please also acknowledge PLUTO (Mignone et al. 2007, ApJS 170, 228).</blockquote>
+  <h3 style="margin-top:28px">News</h3>
+  <dl class="news">
+    <dt>December 2026 – XCAPE 1.2.0</dt>
+    <dd>First release to registered users: ionized local absorber, multi-phase lightcurves of corotating runs,
+    options for the position of the sub-grid emission and for sensitivity tests, browser console, user's guide.</dd>
+  </dl>
+</div></section>
+
+<footer>
+  XCAPE © 2026 Salvatore Orlando, INAF – Osservatorio Astronomico di Palermo · GNU GPL v3 ·
+  <a href="https://github.com/XCAPE-CODE">github.com/XCAPE-CODE</a>
+</footer>
+</body>
+</html>
