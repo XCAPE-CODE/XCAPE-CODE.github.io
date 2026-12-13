@@ -56,6 +56,15 @@ blockquote{margin:16px 0;padding:14px 18px;border-left:4px solid var(--blue);bac
 footer{background:var(--navy);color:#9aa6bd;font-size:14px;padding:30px 24px;text-align:center}
 footer a{color:#c9d3e6}
 @media(max-width:860px){.grid3,.grid2{grid-template-columns:1fr}nav .opt{display:none}header{padding:40px 18px 48px}}
+.rq{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-top:26px;max-width:760px}
+.rq label{display:block;font-weight:600;color:var(--navy);font-size:15px;margin:14px 0 4px}
+.rq input[type=text],.rq select,.rq textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15.5px;padding:9px 11px;border:1px solid #c9d1df;border-radius:6px;background:#fff;color:var(--ink)}
+.rq textarea{min-height:110px;resize:vertical}
+.rq .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--ink);margin:8px 0}
+.rq .ck input{margin-top:5px}
+.rq .hint{font-size:14px;color:var(--grey);margin:4px 0 0}
+.rq button{margin-top:18px;background:var(--blue);color:#fff;border:0;border-radius:6px;padding:10px 20px;font:inherit;font-weight:600;cursor:pointer}
+.rq .err{color:#b3261e;font-size:14.5px;margin-top:10px;min-height:1em}
 </style>
 </head>
 <body>
@@ -68,6 +77,7 @@ footer a{color:#c9d3e6}
   <a class="opt" href="#console">Console</a>
   <a class="opt" href="#docs">Documentation</a>
   <a class="opt" href="#publications">Publications</a>
+  <a class="opt" href="#team">Team</a>
   <a class="btn" href="#access">Get XCAPE</a>
 </div></nav>
 
@@ -157,12 +167,41 @@ footer a{color:#c9d3e6}
   <h2>Get XCAPE</h2>
   <p class="sub">XCAPE is free software, distributed under the GNU General Public License v3 to registered users.</p>
   <ol class="steps">
-    <li>Sign in to GitHub (a free account is enough).</li>
-    <li>Fill in the <a href="https://github.com/XCAPE-CODE/access/issues/new/choose">access request form</a>:
-      name, affiliation and intended use.</li>
-    <li>You will receive a GitHub invitation (read access) to the repository <code>XCAPE-CODE/XCAPE</code>.</li>
+    <li>Fill in the registration form below.</li>
+    <li>Click <b>Continue on GitHub</b>: the form opens as a pre-filled access request on GitHub; sign in
+      (a free account is enough) and click <b>Create</b>.</li>
+    <li>After approval, the GitHub account that sent the request receives an invitation (read access) to the
+      repository <code>XCAPE-CODE/XCAPE</code>.</li>
   </ol>
-  <p>Requirements: Python ≥ 3.9 with numpy and scipy; no compilation. Optional: astropy (other instrument
+
+  <form class="rq" id="rq" novalidate>
+    <h3>Registration form</h3>
+    <label for="f-name">Full name *</label>
+    <input type="text" id="f-name" autocomplete="name" placeholder="e.g. Jane Doe">
+    <label for="f-aff">Affiliation *</label>
+    <input type="text" id="f-aff" autocomplete="organization" placeholder="Institute, city, country">
+    <label for="f-pos">Position *</label>
+    <select id="f-pos">
+      <option value="">Select…</option>
+      <option>Student (MSc / PhD)</option>
+      <option>Postdoc</option>
+      <option>Staff researcher / faculty</option>
+      <option>Other</option>
+    </select>
+    <label for="f-use">Intended use of XCAPE *</label>
+    <textarea id="f-use" placeholder="Science case and simulations you plan to post-process (systems, simulation code, dimensionality)."></textarea>
+    <label style="margin-top:18px">Conditions of use *</label>
+    <label class="ck"><input type="checkbox" id="c1"> I understand that XCAPE is distributed under the GNU General Public License, version 3.</label>
+    <label class="ck"><input type="checkbox" id="c2"> I will cite the XCAPE paper (Orlando et al. 2026) in publications based on XCAPE or on modified versions of it.</label>
+    <label class="ck"><input type="checkbox" id="c3"> I understand that the request is published as a public issue on GitHub, so that the information above is visible to anyone.</label>
+    <button type="submit">Continue on GitHub</button>
+    <div class="err" id="rq-err" role="alert"></div>
+    <p class="hint">Nothing is sent from this page: the data are passed to GitHub only when you click <b>Create</b>
+      there. Do not enter private information. If you prefer not to give your details publicly, write to the
+      corresponding author of the XCAPE paper.</p>
+  </form>
+
+  <p style="margin-top:26px">Requirements: Python ≥ 3.9 with numpy and scipy; no compilation. Optional: astropy (other instrument
   responses, new tables), matplotlib.</p>
 </div></section>
 
@@ -220,9 +259,43 @@ bin/xcape-gui                      # browser console</code></pre>
   </dl>
 </div></section>
 
+<section id="team" class="alt"><div class="w">
+  <h2>Team</h2>
+  <div class="grid2">
+    <div class="card"><h3>Main developer</h3>
+      <p><b>Salvatore Orlando</b><br>INAF – Osservatorio Astronomico di Palermo</p></div>
+    <div class="card"><h3>Contributors</h3>
+      <p><b>Konstantina Anastasopoulou</b> – INAF – Osservatorio Astronomico di Palermo<br>
+      <b>Ignazio Pillitteri</b> – INAF – Osservatorio Astronomico di Palermo<br>
+      <b>Ettore Flaccomio</b> – INAF – Osservatorio Astronomico di Palermo<br>
+      <b>Maria Kopsacheili</b> – Institut de Ciències de l'Espai (ICE-CSIC), Barcelona<br>
+      <b>Oleh Petruk</b> – INAF – Osservatorio Astronomico di Palermo; IAPMM, NAS of Ukraine, Lviv<br>
+      <b>Mario Guarcello</b> – INAF – Osservatorio Astronomico di Palermo</p></div>
+  </div>
+</div></section>
+
 <footer>
-  XCAPE © 2026 Salvatore Orlando, INAF – Osservatorio Astronomico di Palermo · GNU GPL v3 ·
+  XCAPE © 2026 Salvatore Orlando, INAF – Osservatorio Astronomico di Palermo · <a href="#team">Team</a> · GNU GPL v3 ·
   <a href="https://github.com/XCAPE-CODE">github.com/XCAPE-CODE</a>
 </footer>
+<script>
+(function(){
+  var f=document.getElementById('rq'); if(!f) return;
+  var base='https://github.com/XCAPE-CODE/access/issues/new';
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var g=function(i){return document.getElementById(i).value.trim();};
+    var name=g('f-name'),aff=g('f-aff'),pos=g('f-pos'),use=g('f-use');
+    var ok=['c1','c2','c3'].every(function(i){return document.getElementById(i).checked;});
+    var err=document.getElementById('rq-err');
+    if(!name||!aff||!pos||!use){err.textContent='Please fill in all the fields marked with *.';return;}
+    if(!ok){err.textContent='Please accept the three conditions of use.';return;}
+    err.textContent='';
+    var q=new URLSearchParams({template:'access_request.yml',title:'Access request: '+name,
+      name:name,affiliation:aff,position:pos,use:use});
+    window.open(base+'?'+q.toString(),'_blank','noopener');
+  });
+})();
+</script>
 </body>
 </html>
