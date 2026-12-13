@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XCAPE – X-ray Colliding-wind Absorbed-Plasma Emission</title>
-<meta name="description" content="XCAPE synthesizes the thermal X-ray emission of colliding-wind binaries from 3D PLUTO simulations, with a sub-grid model of unresolved radiative shocks.">
+<meta name="description" content="XCAPE synthesizes the thermal X-ray emission of colliding-wind binaries from 3D (magneto)hydrodynamic simulations, with a sub-grid model of unresolved radiative shocks.">
 <link rel="icon" href="assets/favicon.png">
 <style>
 :root{--navy:#0b1020;--ink:#1b2235;--grey:#5a6478;--line:#e3e7ef;--blue:#2a78d6;--soft:#f4f7fc;--amber:#eb6834}
@@ -74,7 +74,7 @@ footer a{color:#c9d3e6}
 <header id="top">
   <img src="assets/xcape_logo.png" alt="XCAPE – X-ray Colliding-wind Absorbed-Plasma Emission">
   <p class="lead">Synthetic X-ray spectra, images, emission-measure maps and lightcurves of colliding-wind
-  binaries from 3D PLUTO (magneto)hydrodynamic simulations, including the emission of radiative shocks that the
+  binaries from 3D (magneto)hydrodynamic simulations, including the emission of radiative shocks that the
   grid does not resolve.</p>
   <div class="cta">
     <a class="p" href="#access">Request access</a>
@@ -126,7 +126,7 @@ footer a{color:#c9d3e6}
 
 <section id="results"><div class="w">
   <h2>Test models</h2>
-  <p class="sub">Two O6V+O6V binaries modeled on cwb1 and cwb2 of Pittard (2009) and Pittard &amp; Parkin (2010):
+  <p class="sub">Two O6V+O6V binaries, simulated with PLUTO and modeled on cwb1 and cwb2 of Pittard (2009) and Pittard &amp; Parkin (2010):
   a partially radiative system (CWB1, P = 3 d) and an adiabatic one (CWB2, P = 10 d), simulated in 3D in the
   corotating frame.</p>
   <div class="grid2">
@@ -182,10 +182,14 @@ bin/xcape-phases my.opt nphase=12  # orbital lightcurve
 bin/xcape-gui                      # browser console</code></pre>
     </div>
     <div>
-      <p>The <a href="assets/XCAPE_manual.pdf"><b>User's guide</b></a> (PDF) describes how to prepare a PLUTO
-      simulation, the complete list of options, the output, the physics and numerics, the test problems with
+      <p>The <a href="assets/XCAPE_manual.pdf"><b>User's guide</b></a> (PDF) describes the input simulations, the complete list of options, the output, the physics and numerics, the test problems with
       their expected results, the recommended practice, and the tools to build new spectral, absorption and
       cooling tables.</p>
+      <p><b>Input.</b> The method is independent of the simulation code: it needs density, pressure and velocity
+      on a Cartesian grid, and uses the electron temperature, ionization time and wind and star markers when
+      available. Version 1.2 reads PLUTO outputs; a generic HDF5/NumPy input for any code, with automatic fallbacks
+      (T<sub>e</sub> = T<sub>i</sub>, ionization equilibrium, single wind, star positions from the options), is
+      planned for version 1.3.</p>
       <p>The installation test needs no simulation data. The distribution includes photon tables and an example
       <i>Chandra</i>/ACIS-I response, the validation tests of the method paper, and the option files of the two 3D
       test models.</p>
@@ -204,9 +208,12 @@ bin/xcape-gui                      # browser console</code></pre>
   </ul>
   <h3 style="margin-top:28px">How to cite</h3>
   <blockquote>If you use XCAPE in a publication, please cite Orlando et al. (2026, A&amp;A, submitted) and give the
-  version of XCAPE used. Please also acknowledge PLUTO (Mignone et al. 2007, ApJS 170, 228).</blockquote>
+  version of XCAPE used. Please also acknowledge the code used for the simulations.</blockquote>
   <h3 style="margin-top:28px">News</h3>
   <dl class="news">
+    <dt>Planned – XCAPE 1.3</dt>
+    <dd>Generic input for simulations performed with any code (HDF5 or NumPy files in cgs units), with fallbacks for
+    missing electron temperature, ionization time, and wind or star markers.</dd>
     <dt>December 2026 – XCAPE 1.2.0</dt>
     <dd>First release to registered users: ionized local absorber, multi-phase lightcurves of corotating runs,
     options for the position of the sub-grid emission and for sensitivity tests, browser console, user's guide.</dd>
